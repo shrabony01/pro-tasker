@@ -3,8 +3,14 @@ import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
 
+//Import our MongoDB connection function
+import connectDB from "./config/db.js";
+
 // Load environment variables from backend/.env into process.env
 dotenv.config();
+
+// Connect to MongoDB Atlas
+connectDB();
 
 // Initialize the Express application
 const app = express() ;
@@ -23,5 +29,5 @@ app.get('/',(req,res)=>{
 
 //start the server
 app.listen(PORT,()=>{
-    console.log(`Server running on http://localhoast:${PORT}`);
+    console.log(`Server running on http://localhost:${PORT}`);
 });

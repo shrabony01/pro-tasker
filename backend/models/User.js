@@ -37,6 +37,7 @@ const userSchema = new mongoose.Schema(
 // Mongoose Pre-Save Hook
 //Runs right before a User document is saved. If the password was created
 //or modified, it hashes the plain-text password using bcrypt with 10 salt rounds.
+
 userSchema.pre('save',async function(){
   // Skip hashing if the password field wasn't changed
   if(!this.isModified('password'))
@@ -49,4 +50,9 @@ userSchema.pre('save',async function(){
 //comparePassword, Compares a plain-text login password against the hashed password stored in MongoDB.
  //Returns true if they match, false otherwise.
 
-userSchema.
+userSchema.methods.comparePassword = async function(candidatePassword){
+    return bcrypt.compare(candidatePassword, this.password);
+};
+
+const User = mongoose.model('User',userSchema);
+export default User;

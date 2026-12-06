@@ -5,6 +5,7 @@ import cors from "cors";
 
 //Import our MongoDB connection function
 import connectDB from "./config/db.js";
+import userRoutes from './routes/userRoutes.js';
 
 // Load environment variables from backend/.env into process.env
 dotenv.config();
@@ -26,6 +27,9 @@ app.use(express.json());
 app.get('/',(req,res)=>{
     res.status(200).json({message: 'pro-tasker API is running'});
 });
+
+//Mount User Authentication routes at /api/users
+app.use('/api/users',userRoutes);
 
 //start the server
 app.listen(PORT,()=>{

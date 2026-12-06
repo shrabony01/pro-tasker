@@ -33,7 +33,7 @@ import User from '../models/User.js';
             //Pass control to the next middleware or route controller
             return next();
         } catch(error){
-            return res.stats(401).json({ message: 'Not authorized,invalid token'});
+            return res.status(401).json({ message: 'Not authorized,invalid token'});
         }
     }
     //if no Bearer token was provided at all

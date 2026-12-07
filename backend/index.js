@@ -6,6 +6,7 @@ import cors from "cors";
 //Import our MongoDB connection function
 import connectDB from "./config/db.js";
 import userRoutes from './routes/userRoutes.js';
+import projectRoutes from "./routes/projectRoutes.js";
 
 // Load environment variables from backend/.env into process.env
 dotenv.config();
@@ -30,6 +31,7 @@ app.get('/',(req,res)=>{
 
 //Mount User Authentication routes at /api/users
 app.use('/api/users',userRoutes);
+app.use("/api/projects", projectRoutes);
 
 //start the server
 app.listen(PORT,()=>{

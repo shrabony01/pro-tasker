@@ -18,8 +18,20 @@ connectDB();
 const app = express() ;
 const PORT = process.env.PORT ||3001;
 
+//Allow requests from local Vite dev server and deployed render frontend
+const allowedOrigins = [
+    "http://localhost:5173",
+    process.env.CLIENT_URL,
+].filter(Boolean);
+
 // Middleware: Allow requests from our React frontend
-app.use(cors());
+app.use(
+    cors({
+        origin: allowedOrigins,
+        credentials:true,
+
+    })
+);
 
 // Middleware: Parse incoming JSON bodies
 app.use(express.json());

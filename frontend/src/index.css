@@ -360,6 +360,22 @@ select:focus {
   padding: 2rem;
 }
 
+/* Task Filter Toolbar */
+.tasks-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
 /* Responsive Breakpoint for Mobile & Tablet */
 @media (max-width: 640px) {
   .navbar {

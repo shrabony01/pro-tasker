@@ -3,10 +3,9 @@ import { useParams, Link } from 'react-router-dom';
 import { apiRequest } from '../services/api';
 import TaskItem from '../components/TaskItem';
 
-
- // ProjectDetails Page
+// ProjectDetails Page
  //Displays a single project's header (with inline project edit), a form to add tasks,
- //and the list of all tasks belonging to this project.
+ //status filter tabs, completion progress, and the list of tasks.
  
 const ProjectDetails = () => {
   const { id } = useParams();
@@ -15,6 +14,9 @@ const ProjectDetails = () => {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+
+  // Local filter state for viewing All, To Do, In Progress, or Done tasks
+  const [statusFilter, setStatusFilter] = useState('All');
 
   // Project edit state
   const [editingProject, setEditingProject] = useState(false);
@@ -112,8 +114,10 @@ const ProjectDetails = () => {
     }
   };
 
-  // Delete a task via DELETE /api/projects/:projectId/tasks/:taskId
+  // Confirm before deleting a task via DELETE /api/projects/:projectId/tasks/:taskId
   const handleDeleteTask = async (taskId) => {
+    if (!window.confirm('Are you sure you want to delete this task?')) return;
+
     setError('');
     try {
       await apiRequest(`/api/projects/${id}/tasks/${taskId}`, {
@@ -125,6 +129,13 @@ const ProjectDetails = () => {
       setError(err.message);
     }
   };
+
+  // Compute progress summary and filtered task list
+  const completedCount = tasks.filter((t) => t.status === 'Done').length;
+  const filteredTasks =
+    statusFilter === 'All'
+      ? tasks
+      : tasks.filter((t) => t.status === statusFilter);
 
   if (loading) {
     return <div className="status-message">Loading project details...</div>;
@@ -229,16 +240,43 @@ const ProjectDetails = () => {
         </div>
       </form>
 
-      {/* Task list */}
+      {/* Task list with progress summary and status filter tabs */}
       <section className="tasks-section">
-        <h2>Tasks ({tasks.length})</h2>
-        {tasks.length === 0 ? (
+        <div className="tasks-toolbar">
+          <div>
+            <h2>Tasks ({tasks.length})</h2>
+            <p className="subtitle">
+              {completedCount} of {tasks.length} tasks completed
+            </p>
+          </div>
+
+          <div className="filter-tabs">
+            {['All', 'To Do', 'In Progress', 'Done'].map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setStatusFilter(tab)}
+                className={`btn ${
+                  statusFilter === tab ? 'btn-primary' : 'btn-outline'
+                }`}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {filteredTasks.length === 0 ? (
           <div className="card empty-state">
-            <p>No tasks in this project yet. Add one above to get started!</p>
+            <p>
+              {tasks.length === 0
+                ? 'No tasks in this project yet. Add one above to get started!'
+                : `No tasks currently marked as "${statusFilter}".`}
+            </p>
           </div>
         ) : (
           <div className="tasks-list">
-            {tasks.map((task) => (
+            {filteredTasks.map((task) => (
               <TaskItem
                 key={task._id}
                 task={task}

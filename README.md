@@ -78,3 +78,33 @@ pro-tasker/
 │   ├── .env.example              # Sample frontend environment variables
 │   └── package.json
 └── README.md
+```
+
+
+## Local Setup & Installation
+Node.js (v18 or higher)
+npm
+A MongoDB Atlas cluster URI
+
+## Clone the Repository
+git clone :- [https://github.com/shrabony01/pro-tasker.git]
+
+## API Endpoints
+
+### Authentication & Users (`/api/users`)
+* **POST** `/api/users/register` — Public: Register a new user account and return a JWT
+* **POST** `/api/users/login` — Public: Authenticate user credentials and return a JWT
+* **GET** `/api/users/me` — Protected: Get the currently logged-in user's profile
+
+### Projects (`/api/projects`)
+* **GET** `/api/projects` — Protected: Get all projects owned by the logged-in user
+* **POST** `/api/projects` — Protected: Create a new project
+* **GET** `/api/projects/:id` — Protected: Get a single project by ID (owner only)
+* **PUT** `/api/projects/:id` — Protected: Update a project's name or description (owner only)
+* **DELETE** `/api/projects/:id` — Protected: Delete a project and its tasks (owner only)
+
+### Tasks (`/api/projects/:projectId/tasks`)
+* **GET** `/api/projects/:projectId/tasks` — Protected: Get all tasks in a project (owner only)
+* **POST** `/api/projects/:projectId/tasks` — Protected: Create a new task inside a project (owner only)
+* **PUT** `/api/projects/:projectId/tasks/:taskId` — Protected: Update a task's title, description, or status (owner only)
+* **DELETE** `/api/projects/:projectId/tasks/:taskId` — Protected: Delete a task from a project (owner only)
